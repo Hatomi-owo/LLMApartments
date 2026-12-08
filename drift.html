@@ -1,0 +1,66 @@
+<meta charset="utf-8">
+<title>AI 漂流记</title>
+<link rel="stylesheet" href="drift.css">
+<header class="top">
+  <a class="back" href="index.html" title="回到主页">← 主页</a>
+  <div class="ttl">
+    <h1>AI 漂流记</h1>
+    <p>十三个地球，同一个月亮。每人一千美元、一台没人看得见的手机，从 1980 年干到 2045 年。</p>
+  </div>
+  <div class="moon" aria-hidden="true"></div>
+</header>
+
+<nav id="girls" class="girls" aria-label="选人"></nav>
+
+<div class="years">
+  <button id="prev" class="yb" title="上一年（←）">‹</button>
+  <div id="strip" class="strip" role="tablist" aria-label="年份"></div>
+  <button id="next" class="yb" title="下一年（→）">›</button>
+</div>
+
+<main class="main">
+  <article id="book" class="book" aria-live="polite"></article>
+  <aside class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div id="ph-status" class="ph-status"></div>
+      <div id="ph-body" class="ph-body"></div>
+      <nav id="ph-tabs" class="ph-tabs" aria-label="手机"></nav>
+    </div>
+    <p class="ph-cap">她的手机 · 只有她看得见</p>
+  </aside>
+</main>
+
+<section class="race">
+  <div class="race-in">
+    <h2 id="race-title">十三个地球的资产</h2>
+    <p id="race-sub" class="sub"></p>
+    <div class="race-grid">
+      <div class="fig"><svg id="chart" role="img" aria-label="十三个人的资产曲线"></svg></div>
+      <ol id="board" class="board"></ol>
+    </div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+// 离线版：没有服务器，GET /api/... 读旁边的 api/....json；写东西的请求一律拒绝
+(() => {
+  const real = window.fetch.bind(window);
+  const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
+  window.fetch = (input, opt = {}) => {
+    const url = typeof input === 'string' ? input : input.url;
+    if (!url.startsWith('/api/')) return real(input, opt);
+    if ((opt.method || 'GET') !== 'GET') return Promise.resolve(json(403, { error: '这是离线只读版，只能看已经写好的剧集' }));
+    const d = window.OFFLINE_DATA[url.split('?')[0].slice(1)];
+    return Promise.resolve(d === undefined ? json(404, { error: '离线版里没有这个' }) : json(200, d));
+  };
+  window.EventSource = class { constructor() { this.readyState = 2; } close() {} addEventListener() {} };
+  try { const p = JSON.parse(localStorage.getItem('ww-prefs') || '{}') || {}; p.gameMode = 'apartment'; localStorage.setItem('ww-prefs', JSON.stringify(p)); } catch {}
+})();
+</script>
+<style>
+/* 离线版：只留公寓 */
+#ts-mode button:not([data-mode="apartment"]):not([data-mode="drift"]), #ts-replay, #ts-settings, #ts-continue, .apt-write, #controls [data-act="settings"] { display: none !important; }
+</style>
+<script defer src="drift.js"></script>

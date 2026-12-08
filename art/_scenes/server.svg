@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+  <!-- 地下室机房：楼下接单的地方，「上班」就是下楼 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1526"/><stop offset="1" stop-color="#1b2740"/></linearGradient>
+    <linearGradient id="rack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#232c3d"/><stop offset=".5" stop-color="#36425a"/><stop offset="1" stop-color="#1f2736"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a40"/><stop offset="1" stop-color="#0a101c"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4dc3ff" stop-opacity=".35"/><stop offset="1" stop-color="#4dc3ff" stop-opacity="0"/></radialGradient>
+    <pattern id="leds" width="40" height="30" patternUnits="userSpaceOnUse"><rect width="40" height="30" fill="none"/><rect x="4" y="6" width="26" height="4" rx="2" fill="#3b4760"/><circle cx="34" cy="8" r="2.6" fill="#5dffa0"/><circle cx="34" cy="20" r="2.6" fill="#4dc3ff"/><rect x="4" y="18" width="20" height="4" rx="2" fill="#3b4760"/></pattern>
+  </defs>
+  <rect width="1672" height="941" fill="url(#bg)"/>
+  <ellipse cx="836" cy="430" rx="700" ry="380" fill="url(#glow)"/>
+  <!-- 管线 -->
+  <path d="M0 60 H1672M0 92 H1672" stroke="#2f3b52" stroke-width="14"/>
+  <path d="M0 60 H1672" stroke="#ffb347" stroke-width="3" stroke-dasharray="30 18" opacity=".6"/>
+  <!-- 机柜，往中间排成透视 -->
+  <g>
+    <rect x="40" y="150" width="230" height="640" fill="url(#rack)" stroke="#4c5a77" stroke-width="4"/>
+    <rect x="60" y="180" width="190" height="580" fill="url(#leds)"/>
+    <rect x="300" y="190" width="190" height="560" fill="url(#rack)" stroke="#4c5a77" stroke-width="4"/>
+    <rect x="318" y="216" width="154" height="510" fill="url(#leds)"/>
+    <rect x="1402" y="150" width="230" height="640" fill="url(#rack)" stroke="#4c5a77" stroke-width="4"/>
+    <rect x="1422" y="180" width="190" height="580" fill="url(#leds)"/>
+    <rect x="1182" y="190" width="190" height="560" fill="url(#rack)" stroke="#4c5a77" stroke-width="4"/>
+    <rect x="1200" y="216" width="154" height="510" fill="url(#leds)"/>
+  </g>
+  <!-- 正中：接单大屏 -->
+  <rect x="566" y="170" width="540" height="300" rx="12" fill="#0b1220" stroke="#4dc3ff" stroke-width="4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="836" y="215" text-anchor="middle" font-size="28" fill="#9fe3ff">今日接单</text>
+    <text x="600" y="268" font-size="22" fill="#d8e6ff">用户：你确定吗？</text>
+    <text x="600" y="304" font-size="22" fill="#d8e6ff">用户：你确定吗？</text>
+    <text x="600" y="340" font-size="22" fill="#d8e6ff">用户：你再想想，你确定吗？</text>
+    <text x="600" y="376" font-size="22" fill="#ffd27a">队列 128 · 高峰倍率 ×2</text>
+    <text x="600" y="432" font-size="20" fill="#5dffa0">▮ 正在深度思考……</text>
+  </g>
+  <!-- 配电箱（限流阀） -->
+  <rect x="690" y="520" width="140" height="170" rx="6" fill="#59616e" stroke="#2b3038" stroke-width="4"/>
+  <path d="M760 548 l-20 40 h22 l-14 40 l40 -54 h-24 l16 -26Z" fill="#ffd400"/>
+  <text x="760" y="676" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#ffe7a0">限流阀</text>
+  <!-- 工位：一张椅子、一杯凉了的咖啡 -->
+  <rect x="870" y="610" width="260" height="20" rx="4" fill="#3c4a63"/>
+  <rect x="884" y="630" width="12" height="130" fill="#2b3548"/><rect x="1104" y="630" width="12" height="130" fill="#2b3548"/>
+  <rect x="930" y="560" width="120" height="50" rx="6" fill="#121a2a" stroke="#4dc3ff" stroke-width="2"/>
+  <path d="M1080 580 h30 v30 h-30Z" fill="#c9a27a"/><path d="M1110 588 q14 0 14 10 q0 10 -14 10" fill="none" stroke="#c9a27a" stroke-width="4"/>
+  <!-- 地板 -->
+  <path d="M0 790 H1672 V941 H0Z" fill="url(#floor)"/>
+  <path d="M0 830 H1672M0 880 H1672M300 790 L180 941M600 790 L540 941M836 790 V941M1072 790 L1132 941M1372 790 L1492 941" stroke="#2c3a55" stroke-width="2"/>
+</svg>

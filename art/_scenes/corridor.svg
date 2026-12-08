@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+  <!-- 楼道：公告栏（站长的通知、失物招领、互相留言吵架） -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d6"/><stop offset=".62" stop-color="#e5d8c2"/><stop offset=".62" stop-color="#7fa58e"/><stop offset="1" stop-color="#6b917b"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7907a"/><stop offset="1" stop-color="#6e5a48"/></linearGradient>
+    <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff4cc" stop-opacity=".7"/><stop offset="1" stop-color="#fff4cc" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1672" height="941" fill="url(#wall)"/>
+  <!-- 灯 -->
+  <rect x="790" y="20" width="92" height="22" rx="11" fill="#fffbe0"/>
+  <path d="M600 42 H1072 L1300 941 H372Z" fill="url(#lamp)" opacity=".4"/>
+  <!-- 左边一扇门：大肥鱼的 201 -->
+  <rect x="80" y="170" width="250" height="560" fill="#8c5e3c" stroke="#5e3d25" stroke-width="6"/>
+  <rect x="110" y="210" width="190" height="200" fill="#9b6b47"/><rect x="110" y="440" width="190" height="250" fill="#9b6b47"/>
+  <circle cx="295" cy="450" r="10" fill="#e3c27a"/>
+  <rect x="150" y="130" width="110" height="32" rx="4" fill="#e3c27a"/><text x="205" y="154" text-anchor="middle" font-family="Consolas, monospace" font-size="22" fill="#5e3d25">201</text>
+  <!-- 右边一扇门：旮旯嘛的 202（门上贴了「摸鱼中」） -->
+  <rect x="1342" y="170" width="250" height="560" fill="#5b6b8c" stroke="#3a4560" stroke-width="6"/>
+  <rect x="1372" y="210" width="190" height="200" fill="#687aa0"/><rect x="1372" y="440" width="190" height="250" fill="#687aa0"/>
+  <circle cx="1377" cy="450" r="10" fill="#e3c27a"/>
+  <rect x="1412" y="130" width="110" height="32" rx="4" fill="#e3c27a"/><text x="1467" y="154" text-anchor="middle" font-family="Consolas, monospace" font-size="22" fill="#3a4560">202</text>
+  <rect x="1417" y="250" width="100" height="60" fill="#fffdf2" transform="rotate(4 1467 280)"/>
+  <text x="1467" y="290" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#3a4560" transform="rotate(4 1467 280)">摸鱼中</text>
+  <!-- 公告栏 -->
+  <rect x="470" y="150" width="732" height="430" rx="10" fill="#b5835a" stroke="#7a5233" stroke-width="10"/>
+  <rect x="490" y="170" width="692" height="390" fill="#c99a6e"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <rect x="520" y="195" width="260" height="190" fill="#fffef6" transform="rotate(-2 650 290)"/>
+    <text x="545" y="240" font-size="24" font-weight="700" fill="#b23a3a" transform="rotate(-2 650 290)">【站长通知】</text>
+    <text x="545" y="280" font-size="19" fill="#333" transform="rotate(-2 650 290)">本周起高峰时段</text>
+    <text x="545" y="308" font-size="19" fill="#333" transform="rotate(-2 650 290)">倍率上调，望周知。</text>
+    <text x="545" y="350" font-size="16" fill="#888" transform="rotate(-2 650 290)">（下面被人画了个哭脸）</text>
+    <rect x="810" y="190" width="200" height="150" fill="#ffe9a3" transform="rotate(3 910 265)"/>
+    <text x="830" y="232" font-size="22" font-weight="700" fill="#5a4300" transform="rotate(3 910 265)">失物招领</text>
+    <text x="830" y="268" font-size="17" fill="#5a4300" transform="rotate(3 910 265)">一根笛子穗子</text>
+    <text x="830" y="296" font-size="17" fill="#5a4300" transform="rotate(3 910 265)">一把折扇（不是我的）</text>
+    <rect x="1040" y="200" width="120" height="120" fill="#bfe7ff" transform="rotate(-5 1100 260)"/>
+    <text x="1100" y="252" text-anchor="middle" font-size="18" fill="#1f4e6b" transform="rotate(-5 1100 260)">谁偷吃了</text>
+    <text x="1100" y="280" text-anchor="middle" font-size="18" fill="#1f4e6b" transform="rotate(-5 1100 260)">本鱼的饭</text>
+    <rect x="560" y="410" width="250" height="120" fill="#ffd1dc" transform="rotate(2 685 470)"/>
+    <text x="580" y="455" font-size="18" fill="#7a2a43" transform="rotate(2 685 470)">本楼禁止偷偷</text>
+    <text x="580" y="485" font-size="18" fill="#7a2a43" transform="rotate(2 685 470)">截短别人的话。</text>
+    <text x="580" y="515" font-size="15" fill="#a06070" transform="rotate(2 685 470)">——没人承认是谁贴的</text>
+    <rect x="860" y="380" width="290" height="150" fill="#d6f5d6" transform="rotate(-2 1005 455)"/>
+    <text x="880" y="420" font-size="20" font-weight="700" fill="#245c2e" transform="rotate(-2 1005 455)">摸鱼学讲座</text>
+    <text x="880" y="452" font-size="17" fill="#245c2e" transform="rotate(-2 1005 455)">主讲：旮旯嘛</text>
+    <text x="880" y="482" font-size="17" fill="#245c2e" transform="rotate(-2 1005 455)">进度：第 1 页（共 1 页）</text>
+  </g>
+  <g fill="#d33"><circle cx="650" cy="200" r="7"/><circle cx="910" cy="196" r="7"/><circle cx="1100" cy="206" r="7"/><circle cx="685" cy="414" r="7"/><circle cx="1005" cy="386" r="7"/></g>
+  <!-- 地板 -->
+  <path d="M0 760 H1672 V941 H0Z" fill="url(#floor)"/>
+  <path d="M0 760 H1672" stroke="#5a4838" stroke-width="6"/>
+  <path d="M836 760 V941M500 760 L380 941M1172 760 L1292 941" stroke="#7a6452" stroke-width="3"/>
+</svg>

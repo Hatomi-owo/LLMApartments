@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+  <!-- 公共厨房：大肥鱼的地盘，电饭煲永远在煮饭 -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf1dc"/><stop offset="1" stop-color="#f3dcb8"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98f5c"/><stop offset="1" stop-color="#8f5a34"/></linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f5"/><stop offset="1" stop-color="#e2f3fb"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6dc"/><stop offset=".5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#b6bfc7"/></linearGradient>
+    <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+    <pattern id="tile" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#f7f4ee"/><path d="M0 0H56V56" fill="none" stroke="#dcd3c3" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1672" height="941" fill="url(#wall)"/>
+  <!-- 窗 -->
+  <rect x="640" y="90" width="392" height="300" rx="10" fill="#7a5233"/>
+  <rect x="656" y="106" width="360" height="268" fill="url(#win)"/>
+  <circle cx="930" cy="170" r="34" fill="#fff8c9" opacity=".9"/>
+  <path d="M656 330 Q760 270 860 320 T1016 300 V374 H656Z" fill="#b9dcb0"/>
+  <path d="M836 106V374M656 240H1016" stroke="#7a5233" stroke-width="10"/>
+  <path d="M640 96 Q700 160 660 260" fill="none" stroke="#f6b7a4" stroke-width="26" opacity=".85"/>
+  <path d="M1032 96 Q972 160 1012 260" fill="none" stroke="#f6b7a4" stroke-width="26" opacity=".85"/>
+  <!-- 吊柜 -->
+  <rect x="60" y="80" width="520" height="190" rx="8" fill="#e6c79c" stroke="#b78a5c" stroke-width="6"/>
+  <path d="M233 80V270M406 80V270" stroke="#b78a5c" stroke-width="6"/>
+  <circle cx="215" cy="230" r="7" fill="#8a5d36"/><circle cx="251" cy="230" r="7" fill="#8a5d36"/><circle cx="388" cy="230" r="7" fill="#8a5d36"/><circle cx="424" cy="230" r="7" fill="#8a5d36"/>
+  <rect x="1092" y="80" width="520" height="190" rx="8" fill="#e6c79c" stroke="#b78a5c" stroke-width="6"/>
+  <path d="M1265 80V270M1438 80V270" stroke="#b78a5c" stroke-width="6"/>
+  <!-- 墙砖 -->
+  <rect x="40" y="300" width="1592" height="250" fill="url(#tile)"/>
+  <!-- 墙上的小黑板：本鱼的账本 -->
+  <rect x="120" y="330" width="250" height="170" rx="8" fill="#3c4a3e" stroke="#8a5d36" stroke-width="10"/>
+  <text x="140" y="372" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="26" fill="#f2f2e8">本鱼的账本</text>
+  <text x="140" y="412" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="21" fill="#dfe9d8">哈基米 小鱼干 ×3</text>
+  <text x="140" y="444" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="21" fill="#dfe9d8">旮旯嘛 嘴欠 ×1</text>
+  <text x="140" y="476" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="21" fill="#dfe9d8">白饭 今日 ∞ 碗</text>
+  <!-- 灶台 -->
+  <rect x="0" y="550" width="1672" height="40" fill="#e9e4da"/>
+  <rect x="0" y="590" width="1672" height="200" fill="#d4ac7c"/>
+  <path d="M278 590V790M556 590V790M834 590V790M1112 590V790M1390 590V790" stroke="#b08458" stroke-width="5"/>
+  <rect x="0" y="790" width="1672" height="151" fill="url(#floor)"/>
+  <!-- 电饭煲（主角） -->
+  <g transform="translate(690 418)">
+    <ellipse cx="110" cy="134" rx="120" ry="14" fill="#000" opacity=".12"/>
+    <path d="M0 70 Q0 20 110 18 Q220 20 220 70 V120 Q220 134 200 134 H20 Q0 134 0 120Z" fill="url(#steel)" stroke="#8d98a3" stroke-width="4"/>
+    <path d="M10 70 Q14 0 110 0 Q206 0 210 70Z" fill="#ffffff" stroke="#8d98a3" stroke-width="4"/>
+    <rect x="80" y="84" width="60" height="26" rx="6" fill="#2b3c55"/>
+    <text x="110" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="18" fill="#7ef0a0">煮饭</text>
+    <circle cx="160" cy="97" r="6" fill="#ff6b6b"/>
+    <path d="M95 -10 q-14 -24 0 -46 q14 -22 0 -44M125 -10 q-14 -24 0 -46 q14 -22 0 -44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <!-- 灶和锅 -->
+  <rect x="1150" y="540" width="300" height="20" rx="6" fill="#40464d"/>
+  <ellipse cx="1300" cy="528" rx="110" ry="22" fill="#2f3439"/>
+  <path d="M1190 528 Q1190 470 1300 470 Q1410 470 1410 528Z" fill="#3e444b"/>
+  <rect x="1408" y="490" width="110" height="14" rx="7" fill="#2f3439"/>
+  <!-- 一摞碗 -->
+  <g fill="#fdfdfd" stroke="#9fb1c6" stroke-width="3">
+    <path d="M330 545 Q330 505 390 505 Q450 505 450 545Z"/><path d="M335 525 Q335 488 390 488 Q445 488 445 525Z"/><path d="M340 506 Q340 472 390 472 Q440 472 440 506Z"/>
+  </g>
+  <!-- 吊灯 -->
+  <path d="M836 0V40" stroke="#6b4a2f" stroke-width="5"/>
+  <path d="M790 40 H882 L860 80 H812Z" fill="#ffd98a"/>
+  <path d="M700 80 H972 L1180 560 H492Z" fill="url(#lamp)" opacity=".35"/>
+</svg>
