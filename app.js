@@ -382,10 +382,13 @@ async function cropAvatar(url, box) {
   return c.toDataURL('image/webp', 0.9);
 }
 
+// 网站版：首页阵容和头像用小图（.s.webp），省流量
+const thumb = (u) => (typeof u === 'string' && /^art\/[^/]+\/(portrait|expressions\/cheerful)\.webp$/.test(u) ? u.replace(/\.webp$/, '.s.webp') : u);
+
 function ensureAvatar(id, art, color, name) {
   const key = avKey(id);
   if (avatarCss.has(key)) return key;
-  const src = art?.portrait || placeholderSvg(color, name);
+  const src = thumb(art?.portrait) || placeholderSvg(color, name);
   setAvatarRule(key, src, false);
   cropAvatar(src, art?.portrait ? art.avatar : null).then((data) => setAvatarRule(key, data, true)).catch(() => {});
   return key;
@@ -3271,7 +3274,7 @@ function renderLineup(list) {
   lineupKey = key;
   box.innerHTML = '';
   list.forEach((c, i) => {
-    const url = c.art?.expressions?.['开心'] || c.art?.portrait || placeholderSvg(c.color, c.name);
+    const url = thumb(c.art?.expressions?.['开心'] || c.art?.portrait) || placeholderSvg(c.color, c.name);
     const img = new Image();
     img.alt = c.behind ? `${c.name}（候补）` : c.name;
     img.draggable = false;
