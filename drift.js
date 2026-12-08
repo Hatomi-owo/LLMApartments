@@ -1,5 +1,3 @@
-(async () => {
-
 // AI 漂流记：选人、翻年份；左边书页，右边她的手机；底下十三个人的资产赛跑
 // 数据：GET /api/drift（人物 + 已写的年份）、GET /api/drift/<id>/<年份>（一章，格式见 drift/章节格式.md）
 const $ = (s) => document.querySelector(s);
@@ -350,5 +348,3 @@ function step(d) {
     go(h.who, h.year);
   })();
 }
-
-})();

@@ -105,7 +105,6 @@
 
 <div id="nowplaying" class="hidden"></div>
 <div id="toasts"></div>
-<script src="data.js"></script>
 <script>
 // 离线版：没有服务器，GET /api/... 读旁边的 api/....json；写东西的请求一律拒绝
 (() => {
@@ -115,8 +114,7 @@
     const url = typeof input === 'string' ? input : input.url;
     if (!url.startsWith('/api/')) return real(input, opt);
     if ((opt.method || 'GET') !== 'GET') return Promise.resolve(json(403, { error: '这是离线只读版，只能看已经写好的剧集' }));
-    const d = window.OFFLINE_DATA[url.split('?')[0].slice(1)];
-    return Promise.resolve(d === undefined ? json(404, { error: '离线版里没有这个' }) : json(200, d));
+    return real(url.split('?')[0].slice(1) + '.json').then((r) => (r.ok ? r : json(404, { error: '离线版里没有这个' })));
   };
   window.EventSource = class { constructor() { this.readyState = 2; } close() {} addEventListener() {} };
   try { const p = JSON.parse(localStorage.getItem('ww-prefs') || '{}') || {}; p.gameMode = 'apartment'; localStorage.setItem('ww-prefs', JSON.stringify(p)); } catch {}
@@ -126,4 +124,4 @@
 /* 离线版：只留公寓 */
 #ts-mode button:not([data-mode="apartment"]):not([data-mode="drift"]), #ts-replay, #ts-settings, #ts-continue, .apt-write, #controls [data-act="settings"] { display: none !important; }
 </style>
-<script defer src="app.js"></script>
+<script type="module" src="app.js"></script>
