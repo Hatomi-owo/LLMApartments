@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 漂流记</title>
 <link rel="stylesheet" href="drift.css">
 <header class="top">
@@ -9,6 +10,11 @@
   </div>
   <div class="moon" aria-hidden="true"></div>
 </header>
+
+<div id="modes" class="modes" role="tablist" aria-label="怎么读">
+  <button data-m="girl" role="tab">跟着她读</button>
+  <button data-m="chat" role="tab">看群聊</button>
+</div>
 
 <nav id="girls" class="girls" aria-label="选人"></nav>
 
@@ -27,7 +33,7 @@
       <div id="ph-body" class="ph-body"></div>
       <nav id="ph-tabs" class="ph-tabs" aria-label="手机"></nav>
     </div>
-    <p class="ph-cap">她的手机 · 只有她看得见</p>
+    <p id="ph-cap" class="ph-cap">她的手机 · 只有她看得见</p>
   </aside>
 </main>
 

@@ -16,7 +16,7 @@ const TABS = [
   ['chat', '✉', '群聊'],
   ['goal', '◎', '目标'],
 ];
-const S = { idx: null, who: null, year: 1980, tab: 'chat', ch: null, chat: [], cache: new Map(), shown: 1, seen: 0 };
+const S = { idx: null, who: null, year: 1980, tab: 'chat', ch: null, chat: [], cache: new Map(), shown: 1, seen: 0, mode: 'girl', pickG: null, pickI: null, hit: -1 };
 const G = (id) => S.idx.girls.find((g) => g.id === id);
 const face = (g) => (g?.art?.portrait ? `background-image:url('${encodeURI(g.art.portrait)}')` : '');
 
@@ -41,12 +41,22 @@ async function yearChat(year) {
 
 function readHash() {
   const m = /^#([a-z]+)-(\d{4})$/.exec(location.hash);
-  if (m && G(m[1])) return { who: m[1], year: Math.min(S.idx.last, Math.max(S.idx.first, +m[2])) };
+  const yr = (y) => Math.min(S.idx.last, Math.max(S.idx.first, +y));
+  if (m && m[1] === 'chat') return { mode: 'chat', year: yr(m[2]) };
+  if (m && G(m[1])) return { who: m[1], year: yr(m[2]) };
   const g = S.idx.girls.find((x) => x.chapters.length) || S.idx.girls[0];
   return { who: g.id, year: g.chapters[0]?.year || S.idx.first };
 }
 
+function setMode(m) {
+  S.mode = m;
+  document.body.classList.toggle('mode-chat', m === 'chat');
+  for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-selected', String(b.dataset.m === m));
+  $('#ph-cap').textContent = m === 'chat' ? '中转站公寓 1980 · 点一条消息，看她那边发生了什么' : '她的手机 · 只有她看得见';
+}
+
 async function go(who, year, push = true) {
+  setMode('girl');
   S.who = who;
   S.year = year;
   if (push) history.replaceState(null, '', `#${who}-${year}`);
@@ -69,8 +79,7 @@ function renderGirls() {
 }
 
 function renderStrip() {
-  const g = G(S.who);
-  const has = new Set(g.chapters.map((c) => c.year));
+  const has = new Set(S.mode === 'chat' ? S.idx.girls.flatMap((x) => x.chapters.map((c) => c.year)) : G(S.who).chapters.map((c) => c.year));
   let h = '';
   for (let y = S.idx.first; y <= S.idx.last; y++) h += `<button class="yr${has.has(y) ? ' has' : ''}${y % 10 === 0 ? ' dec' : ''}" role="tab" aria-selected="${y === S.year}" data-y="${y}">${y}</button>`;
   const strip = $('#strip');
@@ -150,6 +159,7 @@ function renderBook(turn) {
 }
 
 function renderPhone() {
+  if (S.mode === 'chat') return renderChatPhone();
   const g = G(S.who);
   const ch = S.ch;
   const ph = ch?.phone || {};
@@ -292,9 +302,136 @@ function draw() {
 const ro = new ResizeObserver(draw);
 ro.observe(chartSvg);
 
+
+// ── 群聊主线：群聊当主线，点一条消息 → 右边翻到她这一年的那一段 ──
+const sortedChat = () => (S.chat || []).map((m, i) => ({ m, i })).sort((a, b) => String(a.m.date || '').localeCompare(String(b.m.date || '')) || a.i - b.i).map(({ m }) => m);
+
+async function goChat(year, push = true) {
+  setMode('chat');
+  S.year = year;
+  S.pickG = null;
+  S.pickI = null;
+  S.hit = -1;
+  S.ch = null;
+  if (push) history.replaceState(null, '', `#chat-${year}`);
+  document.documentElement.style.setProperty('--k', '#8a90b5');
+  renderStrip();
+  const c = await yearChat(year);
+  if (S.mode !== 'chat' || S.year !== year) return;
+  S.chat = c;
+  S.list = sortedChat();
+  renderChatPhone(true);
+  renderSide(true);
+  renderRace();
+}
+
+function renderChatPhone(top = false) {
+  const body = $('#ph-body');
+  const keep = body.scrollTop;
+  $('#ph-status').innerHTML = `<span>${S.year}</span><span>群聊 13 人</span>`;
+  $('#ph-tabs').innerHTML = '';
+  let day = '';
+  body.innerHTML =
+    `<p class="app-h">中转站公寓 1980（13）· ${S.year} 年</p>` +
+    ((S.list || [])
+      .map((m, i) => {
+        const sep = m.date && m.date !== day ? `<p class="day">${esc((day = m.date))}</p>` : '';
+        if (m.from === 'system') return `${sep}<p class="sys">${esc(m.text)}</p>`;
+        const who = G(m.from);
+        const can = who && who.chapters.some((c) => c.year === S.year);
+        return `${sep}<div class="msg${i === S.pickI ? ' on' : ''}${can ? '' : ' nolink'}" ${can ? `data-i="${i}" data-from="${esc(m.from)}" role="button" tabindex="0" title="看${esc(who.name)} ${S.year} 年的这一段"` : ''} style="--k:${esc(who?.color || '#8a90b5')}"><span class="av" style="${face(who)}"></span><div class="bub"><small>${esc(who?.name || m.from)}</small>${esc(m.text)}</div></div>`;
+      })
+      .join('') || '<p class="none">这一年群里还很安静</p>');
+  body.scrollTop = top ? 0 : keep;
+}
+
+// 消息的月份 → 她那章的第几段（「1 月–3 月」这种按范围对；没写月份就按全年比例估）
+function evFor(ch, month) {
+  const evs = ch?.events || [];
+  if (!evs.length || !month) return -1;
+  const rng = evs.map((e) => {
+    const ms = [...String(e.when || '').matchAll(/(\d{1,2})\s*月/g)].map((x) => +x[1]).filter((x) => x >= 1 && x <= 12);
+    return ms.length ? [Math.min(...ms), Math.max(...ms)] : null;
+  });
+  if (rng.some(Boolean)) {
+    const i = rng.findIndex((r) => r && month >= r[0] && month <= r[1]);
+    if (i >= 0) return i;
+    let k = 0;
+    rng.forEach((r, j) => { if (r && r[0] <= month) k = j; });
+    return k;
+  }
+  return Math.min(evs.length - 1, Math.floor(((month - 1) * evs.length) / 12));
+}
+
+async function pick(id, i) {
+  const year = S.year;
+  S.pickG = id;
+  S.pickI = i;
+  S.who = id;
+  document.documentElement.style.setProperty('--k', G(id).color);
+  renderChatPhone();
+  const ch = await chapter(id, year);
+  if (S.mode !== 'chat' || S.year !== year || S.pickG !== id) return;
+  S.ch = ch;
+  const month = i == null ? 0 : +String(S.list[i]?.date || '').slice(5, 7);
+  S.hit = evFor(ch, month);
+  renderSide(true);
+  renderRace();
+  const target = $('#book').querySelector('.ev.hit') || $('#book');
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  if (matchMedia('(max-width: 900px)').matches || S.hit > 0) target.scrollIntoView({ behavior: smooth, block: 'start' });
+}
+
+function renderSide(turn) {
+  const book = $('#book');
+  book.classList.remove('reading');
+  if (turn) {
+    book.classList.remove('turn');
+    void book.offsetWidth;
+    book.classList.add('turn');
+  }
+  const y = S.year;
+  if (!S.pickG || !S.ch) {
+    const who = S.idx.girls.map((g) => ({ g, c: g.chapters.find((c) => c.year === y), p: g.chapters.filter((c) => c.year < y && c.total > 0).at(-1) })).filter((x) => x.c);
+    book.innerHTML = `<div class="yearline"><span>${y} 年 · 群聊主线</span></div>
+      <h2>这一年，十三个地球</h2>
+      <p class="hint">群聊是主线。点群里任意一条消息，这里就翻到她这一年对应的那一段；也可以直接点下面的人，从头看她这一年。</p>
+      <div class="dir">${who.map(({ g, c, p }) => {
+        const d = p?.total && c.total ? (c.total - p.total) / p.total : null;
+        return `<button class="dg" data-pg="${esc(g.id)}" style="--k:${esc(g.color)}"><span class="face" style="${face(g)}"></span><span class="t"><b>${esc(g.name)}</b><small>${esc(c.title || '')}</small></span><span class="v">${c.total ? fmt(c.total) : ''}${d != null ? `<small class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${(d * 100).toFixed(Math.abs(d) > 10 ? 0 : 1)}%</small>` : ''}</span></button>`;
+      }).join('') || '<p class="none">这一年还没人写到</p>'}</div>`;
+    return;
+  }
+  const g = G(S.pickG);
+  const ch = S.ch;
+  const m = S.pickI != null ? S.list[S.pickI] : null;
+  book.innerHTML = `<div class="side-nav"><button class="link" data-back>← 回到这一年的目录</button><button class="link" data-up>↑ 回群聊</button><button class="link" data-follow>跟着她从这一年往下读 →</button></div>
+    <div class="yearline"><span>${y} 年 · ${esc(g.name)}</span><span>${esc(ch.phone?.city || '')}</span></div>
+    <h2>${esc(ch.title)}</h2>
+    ${m ? `<div class="quoted"><span class="av" style="${face(g)}"></span><div><small>${esc(m.date || '')} · 群里说</small>${esc(m.text)}</div></div>` : ''}
+    ${(ch.events || []).map((e, i) => `<section class="ev${i === S.hit ? ' hit' : ''}"><h3><span class="no">${esc(e.no)}</span>${esc(e.title)}${e.when ? `<small>${esc(e.when)}</small>` : ''}</h3>${paras(e.text)}</section>`).join('')}
+    ${ch.assets?.total ? `<div class="box"><h4>${y} 年底总资产</h4><p class="big-ink">${fmt(ch.assets.total)}</p></div>` : ''}`;
+}
+
+function sideClick(e) {
+  const d = e.target.closest('[data-pg]');
+  if (d) return void pick(d.dataset.pg, null);
+  if (e.target.closest('[data-back]')) {
+    S.pickG = null;
+    S.pickI = null;
+    S.ch = null;
+    document.documentElement.style.setProperty('--k', '#8a90b5');
+    renderChatPhone();
+    renderSide(true);
+    return;
+  }
+  if (e.target.closest('[data-up]')) return void $('.phone-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (e.target.closest('[data-follow]')) return void go(S.pickG, S.year);
+}
+
 function step(d) {
   const y = S.year + d;
-  if (y >= S.idx.first && y <= S.idx.last) go(S.who, y);
+  if (y >= S.idx.first && y <= S.idx.last) (S.mode === 'chat' ? goChat(y) : go(S.who, y));
 }
 
 {
@@ -307,11 +444,12 @@ function step(d) {
   });
   $('#strip').addEventListener('click', (e) => {
     const b = e.target.closest('.yr');
-    if (b) go(S.who, +b.dataset.y);
+    if (b) (S.mode === 'chat' ? goChat(+b.dataset.y) : go(S.who, +b.dataset.y));
   });
   $('#prev').addEventListener('click', () => step(-1));
   $('#next').addEventListener('click', () => step(1));
   $('#book').addEventListener('click', (e) => {
+    if (S.mode === 'chat') return sideClick(e);
     const b = e.target.closest('[data-jump]');
     if (b) return void go(S.who, +b.dataset.jump);
     if (e.target.closest('[data-all]')) return reveal(true);
@@ -327,7 +465,7 @@ function step(d) {
   });
   $('#board').addEventListener('click', (e) => {
     const li = e.target.closest('li[data-g]');
-    if (li) go(li.dataset.g, S.year);
+    if (li) (S.mode === 'chat' ? pick(li.dataset.g, null) : go(li.dataset.g, S.year));
   });
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName)) return;
@@ -336,7 +474,26 @@ function step(d) {
   });
   addEventListener('hashchange', () => {
     const h = readHash();
-    if (h.who !== S.who || h.year !== S.year) go(h.who, h.year, false);
+    if (h.mode === 'chat') {
+      if (S.mode !== 'chat' || h.year !== S.year) goChat(h.year, false);
+    } else if (S.mode !== 'girl' || h.who !== S.who || h.year !== S.year) go(h.who, h.year, false);
+  });
+  $('#modes').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]');
+    if (!b || b.dataset.m === S.mode) return;
+    if (b.dataset.m === 'chat') goChat(S.year);
+    else go(S.pickG || S.who || readHash().who || S.idx.girls[0].id, S.year);
+  });
+  $('#ph-body').addEventListener('click', (e) => {
+    if (S.mode !== 'chat') return;
+    const m = e.target.closest('.msg[data-i]');
+    if (m) pick(m.dataset.from, +m.dataset.i);
+  });
+  $('#ph-body').addEventListener('keydown', (e) => {
+    const m = S.mode === 'chat' && (e.key === 'Enter' || e.key === ' ') && e.target.closest('.msg[data-i]');
+    if (!m) return;
+    e.preventDefault();
+    pick(m.dataset.from, +m.dataset.i);
   });
   (async () => {
     S.idx = await getJson('/api/drift');
@@ -345,6 +502,7 @@ function step(d) {
       return;
     }
     const h = readHash();
-    go(h.who, h.year);
+    if (h.mode === 'chat') goChat(h.year);
+    else go(h.who, h.year);
   })();
 }
