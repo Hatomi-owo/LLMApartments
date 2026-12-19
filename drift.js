@@ -9,6 +9,7 @@ const fmt = (n) => {
   if (a >= 1e4) return `${(n / 1e4).toFixed(a >= 1e6 ? 0 : 1)} 万`;
   return `${Math.round(n)} 元`;
 };
+const HOME_EP = 'index.html#ep-124'; // 番外「大屏幕」，在公寓里播
 const TABS = [
   ['money', '¥', '资产'],
   ['stuff', '▤', '东西'],
@@ -155,8 +156,11 @@ function renderBook(turn) {
     ${evs.slice(0, done ? evs.length : S.shown).map((e, i) => `<section class="ev${!turn && i === S.shown - 1 ? ' fresh' : ''}"><h3><span class="no">${esc(e.no)}</span>${esc(e.title)}${e.when ? `<small>${esc(e.when)}</small>` : ''}</h3>${paras(e.text)}</section>`).join('')}
     ${done ? '' : `<div class="more"><button class="next" data-more>点一下，接着看 ${esc(nextEv?.no || '下一段')}${nextEv?.when ? ` <small>${esc(nextEv.when)}</small>` : ''}</button><button class="link" data-all>全部展开</button><p>点正文任意地方也行 · 群聊会跟着更新到这一段</p></div>`}
     ${done && ch.news?.length ? `<div class="box"><h4>这一年的同学们和行业</h4><ul>${ch.news.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
-    ${done && a.rows?.length ? `<div class="box"><h4>资产总值表 · ${ch.year} 年底</h4><table class="asset"><thead><tr><th>类别</th><th>项目</th><th>数量</th><th class="n">折合人民币</th></tr></thead><tbody>${a.rows.map((r) => `<tr><td>${esc(r.kind)}</td><td>${esc(r.name)}</td><td>${esc(r.amount)}</td><td class="n">${fmt(r.cny)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">合计</td><td class="n">${fmt(a.total)}</td></tr></tfoot></table>${a.rate ? `<p class="rate">汇率：${esc(a.rate)}</p>` : ''}</div>` : ''}`;
+    ${done && a.rows?.length ? `<div class="box"><h4>资产总值表 · ${ch.year} 年底</h4><table class="asset"><thead><tr><th>类别</th><th>项目</th><th>数量</th><th class="n">折合人民币</th></tr></thead><tbody>${a.rows.map((r) => `<tr><td>${esc(r.kind)}</td><td>${esc(r.name)}</td><td>${esc(r.amount)}</td><td class="n">${fmt(r.cny)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">合计</td><td class="n">${fmt(a.total)}</td></tr></tfoot></table>${a.rate ? `<p class="rate">汇率：${esc(a.rate)}</p>` : ''}</div>` : ''}
+    ${done && ch.year === S.idx.last ? homeward() : ''}`;
 }
+
+const homeward = () => `<div class="box homeward"><h4>番外 · 大屏幕</h4><p>跨年夜的零点，每个人面前突然多了一块很大的屏幕：带一成的钱回公寓，还是带同伴送的礼物？</p><a href="${HOME_EP}">回公寓 →</a></div>`;
 
 function renderPhone() {
   if (S.mode === 'chat') return renderChatPhone();
@@ -399,7 +403,7 @@ function renderSide(turn) {
       <div class="dir">${who.map(({ g, c, p }) => {
         const d = p?.total && c.total ? (c.total - p.total) / p.total : null;
         return `<button class="dg" data-pg="${esc(g.id)}" style="--k:${esc(g.color)}"><span class="face" style="${face(g)}"></span><span class="t"><b>${esc(g.name)}</b><small>${esc(c.title || '')}</small></span><span class="v">${c.total ? fmt(c.total) : ''}${d != null ? `<small class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${(d * 100).toFixed(Math.abs(d) > 10 ? 0 : 1)}%</small>` : ''}</span></button>`;
-      }).join('') || '<p class="none">这一年还没人写到</p>'}</div>`;
+      }).join('') || '<p class="none">这一年还没人写到</p>'}</div>${y === S.idx.last ? homeward() : ''}`;
     return;
   }
   const g = G(S.pickG);

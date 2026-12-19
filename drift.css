@@ -214,3 +214,8 @@ body.mode-chat .msg.nolink { opacity: .75; }
   .side-nav [data-up] { display: inline; }
 }
 .side-nav .link { border: 0; background: none; color: var(--mute); text-decoration: underline; cursor: pointer; font-size: 14px; padding: 6px 0; }
+
+/* 2045 年末尾：去公寓看番外 */
+.homeward p { margin: 0 0 14px; }
+.homeward a { display: inline-block; padding: 10px 20px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; }
+.homeward a:hover { background: #32395c; }
