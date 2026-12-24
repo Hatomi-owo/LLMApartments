@@ -25,6 +25,7 @@ const VOICES = {
   xiaoke: { base: 784, wave: 'sine', glide: 0.84, spread: 2, attack: 0.016, decay: 0.14, gap: 0.1, vol: 0.5, vibrato: [10, 0.035] }, // 小克（火箭班的 Q 版小妹妹，NPC）：细细的、往下塌的「呜」，带哭腔
   glm: { base: 415, wave: 'triangle', glide: 0.86, spread: 2, attack: 0.008, decay: 0.08, gap: 0.065, vol: 0.84 }, // 旮旯嘛：懒洋洋地往下掉
   mimo: { base: 622, wave: 'square', filter: 3200, glide: 1.12, spread: 4, attack: 0.002, decay: 0.045, gap: 0.04, vol: 0.6 }, // 米莫（小米家的客人）：脆脆的电子「哔」，像小家电开机
+  xiaoyuan: { base: 466, wave: 'triangle', glide: 1.0, spread: 2, scale: [0, 2, 5, 7, 9], attack: 0.003, decay: 0.05, gap: 0.038, vol: 0.8, harm: [3.2, 0.08] }, // 小元（混元的妹妹）：跟姐姐一个音色，高半截、快一倍
   grok: { base: 220, wave: 'sawtooth', filter: 1500, glide: 0.9, spread: 2, attack: 0.002, decay: 0.05, gap: 0.045, vol: 1.2 }, // Grok：低，冲
 };
 

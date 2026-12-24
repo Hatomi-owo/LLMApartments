@@ -3240,7 +3240,7 @@ function renderTitleStatus(st = S.status) {
   }
   if (!st) return;
   if (prefs.gameMode === 'apartment') {
-    $('#ts-status').innerHTML = `一栋老楼改的 API 中转站，模型娘们楼下接单、楼上合租。每天一集小日常。${st.mock ? '<br><span class="warn">演示模式：写出来的是示范稿</span>' : '<br>离线只读版 · 收录到第 141 集'}`;
+    $('#ts-status').innerHTML = `一栋老楼改的 API 中转站，模型娘们楼下接单、楼上合租。每天一集小日常。${st.mock ? '<br><span class="warn">演示模式：写出来的是示范稿</span>' : '<br>离线只读版 · 收录到第 179 集'}`;
     return;
   }
   const n = st.enabled;
@@ -3254,7 +3254,7 @@ function renderTitleStatus(st = S.status) {
         : `<span class="warn">现在启用了 ${n} 个角色，要 ${st.minPlayers}~${st.maxPlayers} 个才能开局（去「设置」里勾选）</span>`,
   ];
   if (st.mock) lines.push(`<span class="warn">${st.hasKey ? '演示模式（用了 --mock 启动）' : '还没填 API Key，现在是演示模式'}：台词是随机生成的假台词</span>`);
-  else lines.push('离线只读版 · 收录到第 141 集');
+  else lines.push('离线只读版 · 收录到第 179 集');
   $('#ts-status').innerHTML = lines.join('<br>');
 }
 
